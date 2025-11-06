@@ -14,7 +14,7 @@ using System.Threading.Tasks; // Keep for HttpClient
 using System.Windows.Forms;
 using UMFST.MIP.Variant2.Database; // Corrected namespace
 using UMFST.MIP.Variant2.Models; // Corrected namespace
-using static System.Net.Mime.MediaTypeNames;
+
 
 namespace UMFST.MIP.Variant2 // Corrected namespace
 {
@@ -190,7 +190,7 @@ namespace UMFST.MIP.Variant2 // Corrected namespace
                         errorLog.Add($"Invalid Task data: ID {jsonTask.TaskId} for WO {jsonWo.WorkOrderId}. Negative hours or rate. Skipping task.");
                         continue;
                     }
-                    dbManager.InsertTask(new Task
+                    dbManager.InsertTask(new Models.Task
                     {
                         TaskId = jsonTask.TaskId,
                         WorkOrderId = newWorkOrder.WorkOrderId, // Link to parent

@@ -219,15 +219,17 @@ namespace UMFST.MIP.Variant2.Database
             });
         }
 
-        public void InsertPart(Part p)
+        public void InsertPart(Part part)
         {
             ExecuteInsert("INSERT OR REPLACE INTO Parts (PartId, WorkOrderId, Name, Quantity, UnitPrice) VALUES (@id, @woid, @name, @qty, @price)", p =>
             {
-                p.AddWithValue("@id", p.PartId);
-                p.AddWithValue("@woid", p.WorkOrderId);
-                p.AddWithValue("@name", p.Name);
-                p.AddWithValue("@qty", p.Quantity);
-                p.AddWithValue("@price", p.UnitPrice);
+                // 'part' now refers to the Part object
+                // 'p' refers to the SQLiteParameterCollection
+                p.AddWithValue("@id", part.PartId);
+                p.AddWithValue("@woid", part.WorkOrderId);
+                p.AddWithValue("@name", part.Name);
+                p.AddWithValue("@qty", part.Quantity);
+                p.AddWithValue("@price", part.UnitPrice);
             });
         }
 
